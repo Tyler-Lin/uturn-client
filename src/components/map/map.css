@@ -1,0 +1,10 @@
+/* 降低地圖飽和度，突顯 UI 元件 */
+.leaflet-tile-pane {
+  filter: grayscale(0.5) contrast(0.9);
+}
+
+/* 移除 marker 預設樣式 */
+.vehicle-marker {
+  background: transparent;
+  border: none;
+}
