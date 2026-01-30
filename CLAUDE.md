@@ -9,13 +9,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npm run dev` - Start Vite development server with HMR (default port 5173)
 - `npm run build` - Build for production
 - `npm run lint` - Run ESLint
+- `npm run lint:fix` - Run ESLint with auto-fix
+- `npm run format` - Run Prettier on src files
 - `npm run preview` - Preview production build locally
 
 ## Tech Stack
 
 - **React 19.2.0** - Latest React with new features
 - **Vite (rolldown-vite)** - Uses Rolldown instead of esbuild for builds
+- **Tailwind CSS 4** - Utility-first CSS framework
 - **ESLint 9** - Flat config format with React hooks and Fast Refresh plugins
+- **Prettier** - Code formatting with Tailwind class sorting
+- **Husky + lint-staged** - Pre-commit hooks for linting and formatting
 
 ## Architecture
 
