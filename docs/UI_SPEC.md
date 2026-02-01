@@ -479,11 +479,11 @@ export interface RideState {
    - [x] BottomSheet 容器
    - [x] BookingSheet
 
-4. **Phase 4：完整流程**
-   - [ ] DispatchedSheet
-   - [ ] ArrivedSheet
-   - [ ] InTripSheet
-   - [ ] CompletedSheet
+4. **Phase 4：完整流程** ✅
+   - [x] DispatchedSheet
+   - [x] ArrivedSheet
+   - [x] InTripSheet
+   - [x] CompletedSheet
 
 5. **Phase 5：狀態與動畫**
    - [ ] useMockRideState Hook
