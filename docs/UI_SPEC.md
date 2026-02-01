@@ -475,9 +475,9 @@ export interface RideState {
    - [x] MapContainer (React Leaflet)
    - [x] VehicleMarker
 
-3. **Phase 3：Bottom Sheet**
-   - [ ] BottomSheet 容器
-   - [ ] BookingSheet
+3. **Phase 3：Bottom Sheet** ✅
+   - [x] BottomSheet 容器
+   - [x] BookingSheet
 
 4. **Phase 4：完整流程**
    - [ ] DispatchedSheet

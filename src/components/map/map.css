@@ -1,3 +1,8 @@
+/* 確保地圖不會擋住 UI 元件 */
+.leaflet-container {
+  z-index: 0 !important;
+}
+
 /* 降低地圖飽和度，突顯 UI 元件 */
 .leaflet-tile-pane {
   filter: grayscale(0.5) contrast(0.9);
