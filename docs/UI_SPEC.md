@@ -485,10 +485,10 @@ export interface RideState {
    - [x] InTripSheet
    - [x] CompletedSheet
 
-5. **Phase 5：狀態與動畫**
-   - [ ] useMockRideState Hook
-   - [ ] 車輛移動動畫
-   - [ ] 狀態切換邏輯
+5. **Phase 5：狀態與動畫** ✅
+   - [x] useMockRideState Hook
+   - [x] 車輛移動動畫
+   - [x] 狀態切換邏輯
 
 ---
 

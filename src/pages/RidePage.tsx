@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import type { BookingData, RideStatus, Vehicle, Location } from '../types/ride';
-import { MapView } from '../components/map';
+import type { BookingData } from '../types/ride';
+import { MapView, VehicleMarker } from '../components/map';
 import {
   BookingSheet,
   DispatchedSheet,
@@ -8,29 +8,20 @@ import {
   InTripSheet,
   CompletedSheet,
 } from '../components/sheets';
-import { MOCK_DATA } from '../constants/map';
-
-// 將 MOCK_DATA 轉換為正確的型別
-const mockVehicle: Vehicle = {
-  ...MOCK_DATA.vehicle,
-  currentLocation: {
-    lat: MOCK_DATA.vehicle.currentLocation.lat,
-    lng: MOCK_DATA.vehicle.currentLocation.lng,
-  },
-};
-
-const mockPickup: Location = MOCK_DATA.trip.pickup;
-const mockDropoff: Location = MOCK_DATA.trip.dropoff;
+import { useMockRideState } from '../hooks';
 
 export function RidePage() {
-  const [status, setStatus] = useState<RideStatus>('booking');
-  const [isLoading, setIsLoading] = useState(false);
-  const [isSheetOpen, setIsSheetOpen] = useState(true);
+  const {
+    state,
+    vehiclePosition,
+    submitBooking,
+    cancelDispatch,
+    confirmBoarding,
+    confirmComplete,
+  } = useMockRideState();
 
-  // Mock trip state
-  const [progress, setProgress] = useState(0);
-  const [eta, setEta] = useState(12);
-  const [distanceLeft, setDistanceLeft] = useState(3.5);
+  const [isSheetOpen, setIsSheetOpen] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleToggleSheet = () => {
     setIsSheetOpen(prev => !prev);
@@ -38,55 +29,28 @@ export function RidePage() {
 
   const handleBookingSubmit = (booking: BookingData) => {
     setIsLoading(true);
-    console.log('Booking submitted:', booking);
 
-    // 模擬 API 呼叫
+    // 模擬短暫延遲後開始派車
     setTimeout(() => {
       setIsLoading(false);
-      setStatus('dispatched');
-
-      // 模擬車輛抵達
-      setTimeout(() => {
-        setStatus('arrived');
-      }, 3000);
-    }, 2000);
-  };
-
-  const handleCancelDispatch = () => {
-    setStatus('booking');
-  };
-
-  const handleBoardConfirm = () => {
-    setStatus('in_trip');
-
-    // 模擬行程進度
-    const interval = setInterval(() => {
-      setProgress(prev => {
-        const next = prev + 0.1;
-        if (next >= 1) {
-          clearInterval(interval);
-          setStatus('completed');
-          return 1;
-        }
-        setEta(Math.max(0, Math.round(12 * (1 - next))));
-        setDistanceLeft(Math.max(0, 3.5 * (1 - next)));
-        return next;
-      });
+      submitBooking(booking);
     }, 1000);
   };
 
-  const handleCompleteConfirm = () => {
-    // 重置所有狀態
-    setStatus('booking');
-    setProgress(0);
-    setEta(12);
-    setDistanceLeft(3.5);
-  };
+  const { status, vehicle, pickup, dropoff, progress, eta, distanceLeft, summary, fare } = state;
+
+  // 決定是否顯示車輛 marker
+  const showVehicle = status !== 'booking' && status !== 'idle';
+
+  // 決定是否跟隨車輛
+  const followVehicle = status === 'in_trip';
 
   return (
     <div className="relative h-screen w-full">
       {/* 全螢幕地圖 */}
-      <MapView />
+      <MapView>
+        {showVehicle && <VehicleMarker position={vehiclePosition} followVehicle={followVehicle} />}
+      </MapView>
 
       {/* Bottom Sheet - 根據狀態顯示不同內容 */}
       {status === 'booking' && (
@@ -98,43 +62,43 @@ export function RidePage() {
         />
       )}
 
-      {status === 'dispatched' && (
+      {status === 'dispatched' && vehicle && pickup && dropoff && (
         <DispatchedSheet
-          vehicle={mockVehicle}
-          pickup={mockPickup}
-          dropoff={mockDropoff}
-          onCancel={handleCancelDispatch}
+          vehicle={vehicle}
+          pickup={pickup}
+          dropoff={dropoff}
+          onCancel={cancelDispatch}
           isOpen={isSheetOpen}
           onToggle={handleToggleSheet}
         />
       )}
 
-      {status === 'arrived' && (
+      {status === 'arrived' && vehicle && pickup && (
         <ArrivedSheet
-          vehicle={mockVehicle}
-          pickup={mockPickup}
-          onBoardConfirm={handleBoardConfirm}
+          vehicle={vehicle}
+          pickup={pickup}
+          onBoardConfirm={confirmBoarding}
           isOpen={isSheetOpen}
           onToggle={handleToggleSheet}
         />
       )}
 
-      {status === 'in_trip' && (
+      {status === 'in_trip' && dropoff && (
         <InTripSheet
           progress={progress}
           eta={eta}
           distanceLeft={distanceLeft}
-          dropoff={mockDropoff}
+          dropoff={dropoff}
           isOpen={isSheetOpen}
           onToggle={handleToggleSheet}
         />
       )}
 
-      {status === 'completed' && (
+      {status === 'completed' && summary && fare && (
         <CompletedSheet
-          summary={{ totalDistance: 5.2, totalDuration: 18 }}
-          fare={{ baseFare: 50, distanceFare: 78, total: 128 }}
-          onConfirm={handleCompleteConfirm}
+          summary={summary}
+          fare={fare}
+          onConfirm={confirmComplete}
           isOpen={isSheetOpen}
           onToggle={handleToggleSheet}
         />
