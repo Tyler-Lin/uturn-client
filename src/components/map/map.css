@@ -1,20 +1,3 @@
-/* Ensure map stays behind UI */
-.leaflet-container {
-  z-index: 0 !important;
-  background: #060b18;
-}
-
-/* Subtle adjustments for dark tile layer */
-.leaflet-tile-pane {
-  filter: brightness(0.9) contrast(1.1) saturate(0.8);
-}
-
-/* Remove marker default styles */
-.vehicle-marker {
-  background: transparent;
-  border: none;
-}
-
 /* Vehicle marker pulse ring */
 .vehicle-pulse-ring {
   position: absolute;
@@ -22,15 +5,4 @@
   border-radius: 50%;
   border: 2px solid rgba(127, 255, 212, 0.3);
   animation: pulse-ring 2s ease-out infinite;
-}
-
-/* Attribution styling for dark mode */
-.leaflet-control-attribution {
-  background: rgba(12, 18, 32, 0.7) !important;
-  color: #64748b !important;
-  font-size: 10px !important;
-}
-
-.leaflet-control-attribution a {
-  color: #7fffd4 !important;
 }

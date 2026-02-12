@@ -1,11 +1,10 @@
 import type { ReactNode } from 'react';
-import { MapContainer, TileLayer } from 'react-leaflet';
+import { Map } from '@vis.gl/react-google-maps';
 import { MAP_CONFIG } from '../../constants/map';
-import 'leaflet/dist/leaflet.css';
 import './map.css';
 
 interface MapViewProps {
-  center?: [number, number];
+  center?: { lat: number; lng: number };
   zoom?: number;
   children?: ReactNode;
 }
@@ -16,15 +15,16 @@ export function MapView({
   children,
 }: MapViewProps) {
   return (
-    <MapContainer
-      center={center}
-      zoom={zoom}
+    <Map
+      defaultCenter={center}
+      defaultZoom={zoom}
+      mapId={MAP_CONFIG.mapId}
+      colorScheme="DARK"
       className="h-full w-full"
-      zoomControl={false}
-      attributionControl={false}
+      disableDefaultUI
+      gestureHandling="greedy"
     >
-      <TileLayer url={MAP_CONFIG.tileUrl} attribution={MAP_CONFIG.attribution} />
       {children}
-    </MapContainer>
+    </Map>
   );
 }

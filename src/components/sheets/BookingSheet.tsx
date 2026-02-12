@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import type { BookingData } from '../../types/ride';
-import { Button, Input } from '../ui';
+import type { BookingData, Location } from '../../types/ride';
+import { Button, Input, PlaceAutocomplete } from '../ui';
 import { BottomSheet } from './BottomSheet';
 
 interface BookingSheetProps {
@@ -73,20 +73,20 @@ function CarIcon() {
 }
 
 export function BookingSheet({ onSubmit, isLoading, isOpen, onToggle }: BookingSheetProps) {
-  const [pickup, setPickup] = useState('');
-  const [dropoff, setDropoff] = useState('');
+  const [pickup, setPickup] = useState<Location | null>(null);
+  const [dropoff, setDropoff] = useState<Location | null>(null);
   const [note, setNote] = useState('');
 
   const handleSubmit = () => {
-    if (!pickup.trim() || !dropoff.trim()) return;
+    if (!pickup || !dropoff) return;
     onSubmit({
-      pickup: pickup.trim(),
-      dropoff: dropoff.trim(),
+      pickup,
+      dropoff,
       note: note.trim() || undefined,
     });
   };
 
-  const isValid = pickup.trim() && dropoff.trim();
+  const isValid = pickup && dropoff;
 
   return (
     <BottomSheet isOpen={isOpen} onToggle={onToggle} title="叫車服務">
@@ -113,19 +113,17 @@ export function BookingSheet({ onSubmit, isLoading, isOpen, onToggle }: BookingS
           </div>
 
           <div className="space-y-3">
-            <Input
+            <PlaceAutocomplete
               label="起點"
               placeholder="請輸入上車地點"
-              value={pickup}
-              onChange={setPickup}
+              onPlaceSelect={setPickup}
               icon={<PickupIcon />}
             />
 
-            <Input
+            <PlaceAutocomplete
               label="終點"
               placeholder="請輸入目的地"
-              value={dropoff}
-              onChange={setDropoff}
+              onPlaceSelect={setDropoff}
               icon={<DropoffIcon />}
             />
           </div>

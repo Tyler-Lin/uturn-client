@@ -1,9 +1,7 @@
 export const MAP_CONFIG = {
-  defaultCenter: [25.033, 121.5654] as [number, number],
+  defaultCenter: { lat: 25.033, lng: 121.5654 },
   defaultZoom: 15,
-  tileUrl: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-  attribution:
-    '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+  mapId: import.meta.env.VITE_GOOGLE_MAPS_MAP_ID,
 };
 
 export const MOCK_DATA = {

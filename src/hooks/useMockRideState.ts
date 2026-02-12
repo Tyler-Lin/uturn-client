@@ -1,5 +1,5 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
-import type { RideState, Vehicle, Location, BookingData } from '../types/ride';
+import type { RideState, Vehicle, BookingData } from '../types/ride';
 import { MOCK_DATA } from '../constants/map';
 
 const INITIAL_VEHICLE: Vehicle = {
@@ -7,12 +7,9 @@ const INITIAL_VEHICLE: Vehicle = {
   currentLocation: { ...MOCK_DATA.vehicle.currentLocation },
 };
 
-const MOCK_PICKUP: Location = MOCK_DATA.trip.pickup;
-const MOCK_DROPOFF: Location = MOCK_DATA.trip.dropoff;
-
 interface UseMockRideStateReturn {
   state: RideState;
-  vehiclePosition: [number, number];
+  vehiclePosition: { lat: number; lng: number };
   submitBooking: (booking: BookingData) => void;
   cancelDispatch: () => void;
   confirmBoarding: () => void;
@@ -34,13 +31,17 @@ export function useMockRideState(): UseMockRideStateReturn {
     distanceLeft: 0,
   });
 
-  const [vehiclePosition, setVehiclePosition] = useState<[number, number]>([
-    INITIAL_VEHICLE.currentLocation.lat,
-    INITIAL_VEHICLE.currentLocation.lng,
-  ]);
+  const [vehiclePosition, setVehiclePosition] = useState<{ lat: number; lng: number }>({
+    lat: INITIAL_VEHICLE.currentLocation.lat,
+    lng: INITIAL_VEHICLE.currentLocation.lng,
+  });
 
   const animationRef = useRef<number | null>(null);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  // 保存 pickup/dropoff 座標供 confirmBoarding 使用
+  const pickupRef = useRef<{ lat: number; lng: number } | null>(null);
+  const dropoffRef = useRef<{ lat: number; lng: number } | null>(null);
 
   // 清理動畫
   const cleanup = useCallback(() => {
@@ -61,8 +62,8 @@ export function useMockRideState(): UseMockRideStateReturn {
   // 車輛移動動畫
   const animateVehicle = useCallback(
     (
-      from: [number, number],
-      to: [number, number],
+      from: { lat: number; lng: number },
+      to: { lat: number; lng: number },
       duration: number,
       onComplete?: () => void,
       onProgress?: (progress: number) => void
@@ -73,9 +74,9 @@ export function useMockRideState(): UseMockRideStateReturn {
         const elapsed = currentTime - startTime;
         const progress = Math.min(elapsed / duration, 1);
 
-        const newLat = lerp(from[0], to[0], progress);
-        const newLng = lerp(from[1], to[1], progress);
-        setVehiclePosition([newLat, newLng]);
+        const newLat = lerp(from.lat, to.lat, progress);
+        const newLng = lerp(from.lng, to.lng, progress);
+        setVehiclePosition({ lat: newLat, lng: newLng });
 
         onProgress?.(progress);
 
@@ -96,25 +97,29 @@ export function useMockRideState(): UseMockRideStateReturn {
     (booking: BookingData) => {
       cleanup();
 
+      const pickupPos = { lat: booking.pickup.lat, lng: booking.pickup.lng };
+      const dropoffPos = { lat: booking.dropoff.lat, lng: booking.dropoff.lng };
+
+      pickupRef.current = pickupPos;
+      dropoffRef.current = dropoffPos;
+
       // 設置派車中狀態
       setState(prev => ({
         ...prev,
         status: 'dispatched',
         vehicle: INITIAL_VEHICLE,
-        pickup: { ...MOCK_PICKUP, address: booking.pickup },
-        dropoff: { ...MOCK_DROPOFF, address: booking.dropoff },
+        pickup: booking.pickup,
+        dropoff: booking.dropoff,
       }));
 
       // 重置車輛位置到初始位置
-      const startPos: [number, number] = [
-        INITIAL_VEHICLE.currentLocation.lat,
-        INITIAL_VEHICLE.currentLocation.lng,
-      ];
+      const startPos = {
+        lat: INITIAL_VEHICLE.currentLocation.lat,
+        lng: INITIAL_VEHICLE.currentLocation.lng,
+      };
       setVehiclePosition(startPos);
 
       // 車輛移動到起點（3秒）
-      const pickupPos: [number, number] = [MOCK_PICKUP.lat, MOCK_PICKUP.lng];
-
       animateVehicle(startPos, pickupPos, 3000, () => {
         // 車輛抵達
         setState(prev => ({ ...prev, status: 'arrived' }));
@@ -126,6 +131,8 @@ export function useMockRideState(): UseMockRideStateReturn {
   // 取消派車
   const cancelDispatch = useCallback(() => {
     cleanup();
+    pickupRef.current = null;
+    dropoffRef.current = null;
     setState({
       status: 'booking',
       vehicle: null,
@@ -135,20 +142,25 @@ export function useMockRideState(): UseMockRideStateReturn {
       eta: 0,
       distanceLeft: 0,
     });
-    setVehiclePosition([INITIAL_VEHICLE.currentLocation.lat, INITIAL_VEHICLE.currentLocation.lng]);
+    setVehiclePosition({
+      lat: INITIAL_VEHICLE.currentLocation.lat,
+      lng: INITIAL_VEHICLE.currentLocation.lng,
+    });
   }, [cleanup]);
 
   // 確認上車
   const confirmBoarding = useCallback(() => {
     cleanup();
 
-    const pickupPos: [number, number] = [MOCK_PICKUP.lat, MOCK_PICKUP.lng];
-    const dropoffPos: [number, number] = [MOCK_DROPOFF.lat, MOCK_DROPOFF.lng];
+    const pickupPos = pickupRef.current;
+    const dropoffPos = dropoffRef.current;
+
+    if (!pickupPos || !dropoffPos) return;
 
     // 計算總距離（簡化版）
     const totalDistance =
       Math.sqrt(
-        Math.pow(dropoffPos[0] - pickupPos[0], 2) + Math.pow(dropoffPos[1] - pickupPos[1], 2)
+        Math.pow(dropoffPos.lat - pickupPos.lat, 2) + Math.pow(dropoffPos.lng - pickupPos.lng, 2)
       ) * 111; // 粗略換算成公里
 
     setState(prev => ({
@@ -191,6 +203,8 @@ export function useMockRideState(): UseMockRideStateReturn {
   // 確認完成
   const confirmComplete = useCallback(() => {
     cleanup();
+    pickupRef.current = null;
+    dropoffRef.current = null;
     setState({
       status: 'booking',
       vehicle: null,
@@ -200,7 +214,10 @@ export function useMockRideState(): UseMockRideStateReturn {
       eta: 0,
       distanceLeft: 0,
     });
-    setVehiclePosition([INITIAL_VEHICLE.currentLocation.lat, INITIAL_VEHICLE.currentLocation.lng]);
+    setVehiclePosition({
+      lat: INITIAL_VEHICLE.currentLocation.lat,
+      lng: INITIAL_VEHICLE.currentLocation.lng,
+    });
   }, [cleanup]);
 
   return {

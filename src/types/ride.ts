@@ -4,6 +4,7 @@ export interface Location {
   lat: number;
   lng: number;
   address: string;
+  placeId?: string;
 }
 
 export interface Vehicle {
@@ -18,8 +19,8 @@ export interface Vehicle {
 }
 
 export interface BookingData {
-  pickup: string;
-  dropoff: string;
+  pickup: Location;
+  dropoff: Location;
   note?: string;
 }
 
