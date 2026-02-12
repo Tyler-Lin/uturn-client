@@ -4,14 +4,20 @@ export const colors = {
     end: '#87CEEB',
   },
   glass: {
-    background: 'rgba(255, 255, 255, 0.7)',
-    border: 'rgba(255, 255, 255, 0.5)',
-    shadow: 'rgba(0, 0, 0, 0.1)',
+    background: 'rgba(12, 18, 32, 0.82)',
+    border: 'rgba(127, 255, 212, 0.1)',
+    surface: 'rgba(30, 41, 59, 0.5)',
+    shadow: 'rgba(0, 0, 0, 0.4)',
   },
   text: {
-    primary: '#1a1a1a',
-    secondary: '#666666',
-    muted: '#999999',
+    primary: '#f0f4f8',
+    secondary: '#94a3b8',
+    muted: '#64748b',
+  },
+  bg: {
+    deep: '#060b18',
+    dark: '#0c1220',
+    surface: '#141c2e',
   },
 };
 

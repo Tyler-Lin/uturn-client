@@ -11,36 +11,36 @@ interface ArrivedSheetProps {
   onToggle: () => void;
 }
 
-function LocationIcon() {
+function CheckIcon() {
   return (
     <svg
-      xmlns="http://www.w3.org/2000/svg"
+      width="28"
+      height="28"
       viewBox="0 0 24 24"
-      fill="currentColor"
-      className="h-5 w-5"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     >
-      <path
-        fillRule="evenodd"
-        d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z"
-        clipRule="evenodd"
-      />
+      <polyline points="20 6 9 17 4 12" />
     </svg>
   );
 }
 
-function CheckCircleIcon() {
+function LocationIcon() {
   return (
     <svg
-      xmlns="http://www.w3.org/2000/svg"
+      width="18"
+      height="18"
       viewBox="0 0 24 24"
-      fill="currentColor"
-      className="h-8 w-8"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
     >
-      <path
-        fillRule="evenodd"
-        d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z"
-        clipRule="evenodd"
-      />
+      <circle cx="12" cy="12" r="3" />
+      <circle cx="12" cy="12" r="8" strokeDasharray="4 3" />
     </svg>
   );
 }
@@ -54,42 +54,48 @@ export function ArrivedSheet({
 }: ArrivedSheetProps) {
   return (
     <BottomSheet isOpen={isOpen} onToggle={onToggle} title="車輛已抵達">
-      <div className="space-y-4">
-        {/* Header */}
-        <div className="flex items-center justify-center gap-2 text-center">
-          <span className="text-green-500">
-            <CheckCircleIcon />
-          </span>
-          <h2 className="text-xl font-semibold text-gray-900">車輛已抵達</h2>
+      <div className="space-y-5">
+        {/* Arrived header with green glow */}
+        <div className="animate-scale-in flex flex-col items-center gap-3">
+          <div
+            className="flex h-16 w-16 items-center justify-center rounded-full"
+            style={{
+              background: 'rgba(74, 222, 128, 0.12)',
+              border: '2px solid rgba(74, 222, 128, 0.3)',
+              boxShadow: '0 0 24px rgba(74, 222, 128, 0.15)',
+            }}
+          >
+            <span className="text-green-400">
+              <CheckIcon />
+            </span>
+          </div>
+          <h2 className="font-display text-text-primary text-xl font-bold">車輛已抵達</h2>
         </div>
 
         {/* Vehicle Info */}
-        <VehicleInfoCard vehicle={vehicle} compact />
+        <div className="animate-fade-up stagger-1">
+          <VehicleInfoCard vehicle={vehicle} compact />
+        </div>
 
         {/* Pickup Location */}
-        <div className="rounded-xl bg-gray-50 p-4">
-          <p className="mb-2 text-sm text-gray-500">請至上車地點搭乘</p>
-          <div className="flex items-center gap-2 font-medium text-gray-900">
-            <LocationIcon />
-            <span>{pickup.address}</span>
+        <div className="animate-fade-up stagger-2 dark-glass-surface rounded-2xl p-4">
+          <p className="text-text-muted mb-2 text-xs font-medium tracking-wider uppercase">
+            請前往上車地點
+          </p>
+          <div className="flex items-center gap-3">
+            <span className="text-aquamarine">
+              <LocationIcon />
+            </span>
+            <span className="font-display text-text-primary font-semibold">{pickup.address}</span>
           </div>
         </div>
 
         {/* Confirm Button */}
-        <div className="pt-2">
+        <div className="animate-fade-up stagger-3 pt-1">
           <Button fullWidth onClick={onBoardConfirm}>
             <span className="flex items-center justify-center gap-2">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                className="h-5 w-5"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M19.916 4.626a.75.75 0 01.208 1.04l-9 13.5a.75.75 0 01-1.154.114l-6-6a.75.75 0 011.06-1.06l5.353 5.353 8.493-12.739a.75.75 0 011.04-.208z"
-                  clipRule="evenodd"
-                />
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.916 4.626a.75.75 0 01.208 1.04l-9 13.5a.75.75 0 01-1.154.114l-6-6a.75.75 0 011.06-1.06l5.353 5.353 8.493-12.739a.75.75 0 011.04-.208z" />
               </svg>
               <span>我已上車</span>
             </span>

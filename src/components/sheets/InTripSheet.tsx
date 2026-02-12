@@ -13,49 +13,8 @@ interface InTripSheetProps {
 
 function CarIcon() {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className="h-6 w-6"
-    >
-      <path d="M3.375 4.5C2.339 4.5 1.5 5.34 1.5 6.375V13.5h12V6.375c0-1.036-.84-1.875-1.875-1.875h-8.25zM13.5 15h-12v2.625c0 1.035.84 1.875 1.875 1.875h.375a3 3 0 116 0h3a.75.75 0 00.75-.75V15z" />
-      <path d="M8.25 19.5a1.5 1.5 0 10-3 0 1.5 1.5 0 003 0zM15.75 6.75a.75.75 0 00-.75.75v11.25c0 .087.015.17.042.248a3 3 0 015.958.464c.853-.175 1.5-.935 1.5-1.838V13.5a.75.75 0 00-.75-.75H18v-5.25a.75.75 0 00-.75-.75h-1.5z" />
-      <path d="M19.5 19.5a1.5 1.5 0 10-3 0 1.5 1.5 0 003 0z" />
-    </svg>
-  );
-}
-
-function ClockIcon() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className="h-5 w-5"
-    >
-      <path
-        fillRule="evenodd"
-        d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zM12.75 6a.75.75 0 00-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 000-1.5h-3.75V6z"
-        clipRule="evenodd"
-      />
-    </svg>
-  );
-}
-
-function RulerIcon() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className="h-5 w-5"
-    >
-      <path
-        fillRule="evenodd"
-        d="M3 6a3 3 0 013-3h12a3 3 0 013 3v12a3 3 0 01-3 3H6a3 3 0 01-3-3V6zm4.5 7.5a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0v-2.25a.75.75 0 01.75-.75zm3.75-1.5a.75.75 0 00-1.5 0v4.5a.75.75 0 001.5 0V12zm2.25-3a.75.75 0 01.75.75v6.75a.75.75 0 01-1.5 0V9.75A.75.75 0 0113.5 9zm3.75-1.5a.75.75 0 00-1.5 0v9a.75.75 0 001.5 0v-9z"
-        clipRule="evenodd"
-      />
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z" />
     </svg>
   );
 }
@@ -63,16 +22,16 @@ function RulerIcon() {
 function TargetIcon() {
   return (
     <svg
-      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
       viewBox="0 0 24 24"
-      fill="currentColor"
-      className="h-5 w-5"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
     >
-      <path
-        fillRule="evenodd"
-        d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm0 8.625a1.125 1.125 0 100 2.25 1.125 1.125 0 000-2.25zM15.375 12a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM12 7.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9z"
-        clipRule="evenodd"
-      />
+      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+      <circle cx="12" cy="9" r="2.5" fill="currentColor" stroke="none" />
     </svg>
   );
 }
@@ -87,45 +46,53 @@ export function InTripSheet({
 }: InTripSheetProps) {
   return (
     <BottomSheet isOpen={isOpen} onToggle={onToggle} title="行程中">
-      <div className="space-y-4">
+      <div className="space-y-5">
         {/* Header */}
-        <div className="flex items-center justify-center gap-2">
+        <div className="animate-fade-up flex items-center justify-center gap-3">
           <span
-            className="flex h-10 w-10 items-center justify-center rounded-full text-white"
-            style={{ background: 'linear-gradient(135deg, #7FFFD4 0%, #87CEEB 100%)' }}
+            className="animate-float text-deep flex h-11 w-11 items-center justify-center rounded-xl"
+            style={{
+              background: 'linear-gradient(135deg, #7FFFD4 0%, #87CEEB 100%)',
+              boxShadow: '0 0 20px rgba(127, 255, 212, 0.3)',
+            }}
           >
             <CarIcon />
           </span>
-          <h2 className="text-xl font-semibold text-gray-900">行程進行中</h2>
+          <h2 className="font-display text-text-primary text-xl font-bold">行程進行中</h2>
         </div>
 
-        {/* Progress Bar */}
-        <ProgressBar progress={progress} showLabel />
+        {/* Progress */}
+        <div className="animate-fade-up stagger-1">
+          <ProgressBar progress={progress} showLabel />
+        </div>
 
-        {/* Trip Stats */}
-        <div className="grid grid-cols-2 gap-4">
-          <div className="flex items-center gap-2 rounded-xl bg-gray-50 p-3">
-            <ClockIcon />
-            <div>
-              <p className="text-xs text-gray-500">預計抵達</p>
-              <p className="font-semibold text-gray-900">{eta} 分鐘</p>
-            </div>
+        {/* Stats grid */}
+        <div className="animate-fade-up stagger-2 grid grid-cols-2 gap-3">
+          <div className="dark-glass-surface rounded-2xl p-4 text-center">
+            <p className="text-text-muted text-xs font-medium tracking-wider uppercase">預計抵達</p>
+            <p className="gradient-text font-display mt-1 text-3xl font-extrabold">{eta}</p>
+            <p className="text-text-muted text-xs">分鐘</p>
           </div>
-          <div className="flex items-center gap-2 rounded-xl bg-gray-50 p-3">
-            <RulerIcon />
-            <div>
-              <p className="text-xs text-gray-500">剩餘距離</p>
-              <p className="font-semibold text-gray-900">{distanceLeft.toFixed(1)} 公里</p>
-            </div>
+          <div className="dark-glass-surface rounded-2xl p-4 text-center">
+            <p className="text-text-muted text-xs font-medium tracking-wider uppercase">剩餘距離</p>
+            <p className="gradient-text font-display mt-1 text-3xl font-extrabold">
+              {distanceLeft.toFixed(1)}
+            </p>
+            <p className="text-text-muted text-xs">公里</p>
           </div>
         </div>
 
         {/* Destination */}
-        <div className="flex items-center gap-2 text-gray-700">
-          <TargetIcon />
-          <span>
-            目的地：<span className="font-medium">{dropoff.address}</span>
+        <div className="animate-fade-up stagger-3 dark-glass-surface flex items-center gap-3 rounded-2xl p-4">
+          <span className="text-skyblue">
+            <TargetIcon />
           </span>
+          <div>
+            <p className="text-text-muted text-xs">目的地</p>
+            <p className="font-display text-text-primary text-sm font-semibold">
+              {dropoff.address}
+            </p>
+          </div>
         </div>
       </div>
     </BottomSheet>

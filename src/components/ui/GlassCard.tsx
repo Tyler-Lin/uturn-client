@@ -7,17 +7,5 @@ interface GlassCardProps {
 }
 
 export function GlassCard({ children, className }: GlassCardProps) {
-  return (
-    <div
-      className={twMerge(
-        'rounded-2xl border border-white/50 bg-white/70 p-4 shadow-lg backdrop-blur-xl',
-        className
-      )}
-      style={{
-        boxShadow: '0 4px 30px rgba(0, 0, 0, 0.1)',
-      }}
-    >
-      {children}
-    </div>
-  );
+  return <div className={twMerge('dark-glass-surface rounded-2xl p-4', className)}>{children}</div>;
 }

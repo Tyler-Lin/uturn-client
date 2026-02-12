@@ -22,10 +22,16 @@ export function Input({
 }: InputProps) {
   return (
     <div className={twMerge('w-full', className)}>
-      {label && <label className="mb-1.5 block text-sm font-medium text-gray-700">{label}</label>}
+      {label && (
+        <label className="text-text-muted mb-1.5 block text-xs font-medium tracking-wider uppercase">
+          {label}
+        </label>
+      )}
       <div className="relative">
         {icon && (
-          <span className="absolute top-1/2 left-3 -translate-y-1/2 text-gray-500">{icon}</span>
+          <span className="text-aquamarine/70 absolute top-1/2 left-3.5 -translate-y-1/2">
+            {icon}
+          </span>
         )}
         <input
           type="text"
@@ -34,10 +40,10 @@ export function Input({
           placeholder={placeholder}
           readOnly={readOnly}
           className={twMerge(
-            'w-full rounded-xl border border-white/50 bg-white/70 px-4 py-3 text-gray-900 shadow-sm backdrop-blur-xl transition-all duration-200 placeholder:text-gray-400',
-            'focus:border-transparent focus:ring-2 focus:ring-[#7FFFD4] focus:outline-none',
-            'read-only:cursor-default read-only:bg-white/50',
-            icon && 'pl-10'
+            'dark-glass-surface text-text-primary placeholder:text-text-muted/60 w-full rounded-xl px-4 py-3 text-[15px] transition-all duration-200',
+            'focus:border-aquamarine/30 focus:ring-aquamarine/20 focus:ring-1 focus:outline-none',
+            'read-only:cursor-default read-only:opacity-70',
+            icon && 'pl-11'
           )}
         />
       </div>

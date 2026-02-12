@@ -1,5 +1,4 @@
 import type { Vehicle } from '../../types/ride';
-import { GlassCard } from '../ui';
 
 interface VehicleInfoCardProps {
   vehicle: Vehicle;
@@ -12,29 +11,32 @@ function CarIcon() {
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
       fill="currentColor"
-      className="h-8 w-8"
+      className="h-6 w-6"
     >
-      <path d="M3.375 4.5C2.339 4.5 1.5 5.34 1.5 6.375V13.5h12V6.375c0-1.036-.84-1.875-1.875-1.875h-8.25zM13.5 15h-12v2.625c0 1.035.84 1.875 1.875 1.875h.375a3 3 0 116 0h3a.75.75 0 00.75-.75V15z" />
-      <path d="M8.25 19.5a1.5 1.5 0 10-3 0 1.5 1.5 0 003 0zM15.75 6.75a.75.75 0 00-.75.75v11.25c0 .087.015.17.042.248a3 3 0 015.958.464c.853-.175 1.5-.935 1.5-1.838V13.5a.75.75 0 00-.75-.75H18v-5.25a.75.75 0 00-.75-.75h-1.5z" />
-      <path d="M19.5 19.5a1.5 1.5 0 10-3 0 1.5 1.5 0 003 0z" />
+      <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z" />
     </svg>
   );
 }
 
 export function VehicleInfoCard({ vehicle, compact = false }: VehicleInfoCardProps) {
   return (
-    <GlassCard className="flex items-center gap-4">
+    <div className="dark-glass-surface flex items-center gap-4 rounded-2xl p-4">
       <span
-        className="flex h-12 w-12 items-center justify-center rounded-full text-white"
-        style={{ background: 'linear-gradient(135deg, #7FFFD4 0%, #87CEEB 100%)' }}
+        className="text-deep flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
+        style={{
+          background: 'linear-gradient(135deg, #7FFFD4 0%, #87CEEB 100%)',
+          boxShadow: '0 0 16px rgba(127, 255, 212, 0.2)',
+        }}
       >
         <CarIcon />
       </span>
-      <div className="flex-1">
-        <p className="text-lg font-semibold text-gray-900">{vehicle.plate}</p>
-        <p className="text-sm text-gray-600">{vehicle.model}</p>
-        {!compact && <p className="text-sm text-gray-500">{vehicle.color}</p>}
+      <div className="min-w-0 flex-1">
+        <p className="font-display text-text-primary text-lg font-bold tracking-wide">
+          {vehicle.plate}
+        </p>
+        <p className="text-text-secondary text-sm">{vehicle.model}</p>
+        {!compact && <p className="text-text-muted text-xs">{vehicle.color}</p>}
       </div>
-    </GlassCard>
+    </div>
   );
 }

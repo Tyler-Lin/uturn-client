@@ -15,16 +15,16 @@ interface DispatchedSheetProps {
 function LocationIcon() {
   return (
     <svg
-      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
       viewBox="0 0 24 24"
-      fill="currentColor"
-      className="h-5 w-5"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
     >
-      <path
-        fillRule="evenodd"
-        d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z"
-        clipRule="evenodd"
-      />
+      <circle cx="12" cy="12" r="3" />
+      <circle cx="12" cy="12" r="8" strokeDasharray="4 3" />
     </svg>
   );
 }
@@ -32,33 +32,42 @@ function LocationIcon() {
 function TargetIcon() {
   return (
     <svg
-      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
       viewBox="0 0 24 24"
-      fill="currentColor"
-      className="h-5 w-5"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
     >
-      <path
-        fillRule="evenodd"
-        d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm0 8.625a1.125 1.125 0 100 2.25 1.125 1.125 0 000-2.25zM15.375 12a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM12 7.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9z"
-        clipRule="evenodd"
-      />
+      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+      <circle cx="12" cy="9" r="2.5" fill="currentColor" stroke="none" />
     </svg>
   );
 }
 
-function LoadingDots() {
+function PulseRadar() {
   return (
-    <div className="flex items-center justify-center gap-1.5">
-      {[0, 1, 2].map(i => (
-        <span
+    <div className="relative flex h-16 w-16 items-center justify-center">
+      {/* Concentric pulse rings */}
+      {[0, 0.6, 1.2].map((delay, i) => (
+        <div
           key={i}
-          className="h-2.5 w-2.5 animate-pulse rounded-full"
+          className="animate-pulse-ring absolute inset-0 rounded-full"
           style={{
-            background: 'linear-gradient(135deg, #7FFFD4 0%, #87CEEB 100%)',
-            animationDelay: `${i * 0.2}s`,
+            border: '2px solid rgba(127, 255, 212, 0.3)',
+            animationDelay: `${delay}s`,
           }}
         />
       ))}
+      {/* Center dot */}
+      <div
+        className="relative z-10 h-5 w-5 rounded-full"
+        style={{
+          background: 'linear-gradient(135deg, #7FFFD4 0%, #87CEEB 100%)',
+          boxShadow: '0 0 20px rgba(127, 255, 212, 0.5)',
+        }}
+      />
     </div>
   );
 }
@@ -73,32 +82,46 @@ export function DispatchedSheet({
 }: DispatchedSheetProps) {
   return (
     <BottomSheet isOpen={isOpen} onToggle={onToggle} title="派車中">
-      <div className="space-y-4">
-        {/* Header */}
-        <div className="text-center">
-          <h2 className="text-xl font-semibold text-gray-900">為您派車中...</h2>
-          <div className="mt-2">
-            <LoadingDots />
-          </div>
+      <div className="space-y-5">
+        {/* Radar pulse header */}
+        <div className="animate-fade-up flex flex-col items-center gap-3">
+          <PulseRadar />
+          <h2 className="font-display text-text-primary text-xl font-bold">為您派車中...</h2>
         </div>
 
         {/* Vehicle Info */}
-        <VehicleInfoCard vehicle={vehicle} />
+        <div className="animate-fade-up stagger-1">
+          <VehicleInfoCard vehicle={vehicle} />
+        </div>
 
-        {/* Trip Info */}
-        <div className="space-y-2">
-          <div className="flex items-center gap-2 text-gray-700">
-            <LocationIcon />
-            <span>{pickup.address}</span>
+        {/* Route Info */}
+        <div className="animate-fade-up stagger-2 dark-glass-surface space-y-3 rounded-2xl p-4">
+          <div className="flex items-center gap-3">
+            <span className="text-aquamarine">
+              <LocationIcon />
+            </span>
+            <div>
+              <p className="text-text-muted text-xs">上車地點</p>
+              <p className="text-text-primary text-sm font-medium">{pickup.address}</p>
+            </div>
           </div>
-          <div className="flex items-center gap-2 text-gray-700">
-            <TargetIcon />
-            <span>{dropoff.address}</span>
+
+          {/* Connector */}
+          <div className="from-aquamarine/30 to-skyblue/30 ml-[7px] h-4 w-[2px] rounded-full bg-gradient-to-b" />
+
+          <div className="flex items-center gap-3">
+            <span className="text-skyblue">
+              <TargetIcon />
+            </span>
+            <div>
+              <p className="text-text-muted text-xs">目的地</p>
+              <p className="text-text-primary text-sm font-medium">{dropoff.address}</p>
+            </div>
           </div>
         </div>
 
         {/* Cancel Button */}
-        <div className="pt-2">
+        <div className="animate-fade-up stagger-3 pt-1">
           <Button variant="danger" fullWidth onClick={onCancel}>
             取消派車
           </Button>
