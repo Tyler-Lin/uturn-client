@@ -1,5 +1,0 @@
-{
-  "permissions": {
-    "allow": ["Bash(npm run lint:fix:*)", "Bash(npm run type-check:*)", "Bash(git add:*)"]
-  }
-}
